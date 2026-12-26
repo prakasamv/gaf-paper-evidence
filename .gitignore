@@ -1,0 +1,17 @@
+# Local study inputs and external dependencies
+/.gaf-direct-prompt.json
+/tasks.json
+/data/
+/.venv/
+/semgrep-rules/
+/paper/
+
+# Generated results and caches
+/reference_decisions.csv
+/policy_outcomes.csv
+/monitor_operating_characteristics.json
+/results/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store

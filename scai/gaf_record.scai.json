@@ -1,0 +1,39 @@
+{
+  "_comment": "Example GAF decision record as an in-toto Statement with a SCAI v0.3 predicate (record A of Section 3). Digests are placeholders. The deploy gate verifies the envelope signature, then maps the attributes into the input of gaf_release.rego as README.md describes.",
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {"name": "svc-web/patch-1842.diff", "digest": {"sha256": "art"}}
+  ],
+  "predicateType": "https://in-toto.io/attestation/scai/v0.3",
+  "predicate": {
+    "attributes": [
+      {
+        "attribute": "GAF_DECISION",
+        "conditions": {
+          "decision": "eligible",
+          "policy_digest": "policy:A",
+          "rule_digest": "sha256:8172a38c",
+          "validation_report": "sha256:a1",
+          "scope": {"language": "python", "repo_family": "svc-web", "agent_model": "agent-x@1.2",
+                    "feedback_mode": "none", "scan_unit": "patch"}
+        },
+        "evidence": {"name": "validation-report-a1.scai.json", "digest": {"sha256": "a1"},
+                     "mediaType": "application/vnd.in-toto+json"}
+      },
+      {
+        "attribute": "GAF_SCAN_COMPLETE",
+        "conditions": {"detectors": {"bandit": "ok", "semgrep": "ok"}},
+        "evidence": {"name": "scan.sarif", "digest": {"sha256": "sarif"}, "mediaType": "application/sarif+json"}
+      },
+      {
+        "attribute": "GAF_FINDINGS",
+        "conditions": {"findings": [], "fused_score": 0.0}
+      },
+      {
+        "attribute": "GAF_PROVENANCE",
+        "conditions": {"untrusted_context": false}
+      }
+    ],
+    "producer": {"uri": "spiffe://example.org/gaf/gate", "name": "gaf-gate"}
+  }
+}

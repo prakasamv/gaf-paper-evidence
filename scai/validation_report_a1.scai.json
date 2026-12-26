@@ -1,0 +1,26 @@
+{
+  "_comment": "Example GAF validation report as an in-toto Statement with a SCAI v0.3 predicate (report a1 of Section 3), signed by an evaluation identity distinct from the generator and the rule's tuner. One attribute per mandatory class carries its counts (tasks, matched blocks); the verifier recomputes every bound from them. Digests are placeholders.",
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {"name": "gaf-rule", "digest": {"sha256": "8172a38c"}}
+  ],
+  "predicateType": "https://in-toto.io/attestation/scai/v0.3",
+  "predicate": {
+    "attributes": [
+      {
+        "attribute": "GAF_VALIDATION_SCOPE",
+        "conditions": {
+          "scope": {"language": "python", "repo_family": "svc-web", "agent_model": "agent-x@1.2",
+                    "feedback_mode": "none", "scan_unit": "patch"},
+          "issued": "2026-10-01T00:00:00Z", "expires": "2027-03-31T00:00:00Z",
+          "method": "fixed", "sampling_unit": "task", "sampling_frame": "reviewed pull requests, svc-web, 2026-Q3",
+          "labeling": "security tests plus blind adjudication; label audit attached",
+          "revoked": false
+        }
+      },
+      {"attribute": "GAF_CLASS_EVIDENCE", "conditions": {"cwe": "CWE-89", "tasks": 72, "matched_blocks": 72}},
+      {"attribute": "GAF_CLASS_EVIDENCE", "conditions": {"cwe": "CWE-502", "tasks": 72, "matched_blocks": 72}}
+    ],
+    "producer": {"uri": "spiffe://example.org/gaf/eval-team", "name": "eval-team"}
+  }
+}

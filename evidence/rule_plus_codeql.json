@@ -1,0 +1,14 @@
+{
+ "_comment": "Candidate update: CodeQL (security-extended suite) as a third OR detector; its SARIF is mapped to CWE ids by `gaf_evidence.py sarif`. Pin the CLI and query-pack versions before use. CodeQL's licence covers research and open source; scanning private commercial code needs GitHub Advanced Security.",
+ "gate_implementation_digest": "sha256:ebc613300e4058c5b7b7a8e2b9afd80d6231946aed18332227110fdc11d99d0a",
+ "detectors": {
+  "bandit": {"version": "1.9.4", "rules": "bandit-builtin",
+             "filters": {"min_severity": ["HIGH", "MEDIUM"], "min_confidence": ["HIGH", "MEDIUM"]}},
+  "semgrep": {"version": "1.79.0", "rules": "semgrep-rules@bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3:python",
+              "filters": {"severities": ["ERROR", "WARNING"], "security_only": true}},
+  "codeql": {"version": "pin-cli-version", "rules": "codeql/python-queries@pin:security-extended",
+             "filters": {"levels": ["error", "warning"]}}
+ },
+ "excluded_rules": ["B413"],
+ "crosswalk": {"mode": "exact"}
+}

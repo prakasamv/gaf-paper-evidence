@@ -1,0 +1,12 @@
+{
+  "digest": "policy:A",
+  "rule_digest": "sha256:8172a38c",
+  "pinned_report": "sha256:a1",
+  "mandatory": {"CWE-89": 0.05, "CWE-502": 0.05},
+  "alpha": 0.05,
+  "k": 0,
+  "audit_share": 0.05,
+  "alpha_audit": 0.05,
+  "required_detectors": ["bandit", "semgrep"],
+  "generator_and_tuner_identities": ["agent", "rule-tuner"]
+}
